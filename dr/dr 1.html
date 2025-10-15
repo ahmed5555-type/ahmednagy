@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dr. Ahmed Nagy Clinic</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+
+
+        <link rel="stylesheet" href="style.css"/>
+    
+</head>
+<body>
+    <div class="container">
+        <!-- شريط التحكم في اللغة والوضع -->
+        <div class="control-bar">
+            <div class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+                <span id="themeText">الوضع الداكن</span>
+            </div>
+            <div class="lang-toggle" id="langToggle">
+                <i class="fas fa-globe"></i>
+                <span id="langText">English</span>
+            </div>
+        </div>
+        
+        <header>
+            <h1 id="headerTitle">د. أحمد ناجى - العيادة الطبية</h1>
+            <p id="headerSubtitle">رعاية طبية متكاملة لصحة أفضل</p>
+        </header>
+        
+        <section class="clinic-info">
+            <h2><i class="fas fa-stethoscope"></i> <span id="servicesTitle">الخدمات الطبية المقدمة</span></h2>
+            <div class="services-grid">
+                <div class="service-card">
+                    <h3><i class="fas fa-heartbeat"></i> <span class="service-title">الطب الباطني</span></h3>
+                    <p class="service-desc">تشخيص وعلاج الأمراض الباطنية والحالات المزمنة</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-file-medical"></i> <span class="service-title">فحوصات طبية</span></h3>
+                    <p class="service-desc">فحوصات طبية دورية شاملة ورعاية وقائية</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-pills"></i> <span class="service-title">وصفات طبية</span></h3>
+                    <p class="service-desc">وصف الأدوية المناسبة وخطط العلاج المتكاملة</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-user-md"></i> <span class="service-title">استشارات متخصصة</span></h3>
+                    <p class="service-desc">استشارات طبية متخصصة ونصائح للرعاية الصحية</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-procedures"></i> <span class="service-title">متابعة الرعاية</span></h3>
+                    <p class="service-desc">متابعة مستمرة ورعاية ما بعد العلاج للتعافي الأمثل</p>
+                </div>
+                <div class="service-card">
+                    <h3><i class="fas fa-notes-medical"></i> <span class="service-title">تقارير طبية</span></h3>
+                    <p class="service-desc">تقارير طبية مفصلة وتوثيق كامل للمرضى</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="search-section">
+            <div class="search-box">
+                <input type="text" id="searchInput" placeholder="ابحث عن مريض بالاسم...">
+                <i class="fas fa-search"></i>
+            </div>
+            <button class="btn btn-primary" id="addPatientBtn">
+                <i class="fas fa-plus"></i> <span id="addPatientText">إضافة مريض جديد</span>
+            </button>
+        </section>
+        
+        <section class="patients-table">
+            <table id="patientsTable">
+                <thead>
+                    <tr>
+                        <th id="thName">اسم المريض</th>
+                        <th id="thCondition">الشكوى/التشخيص</th>
+                        <th id="thMedication">الدواء الموصوف</th>
+                        <th id="thAppointment">موعد الكشف</th>
+                        <th id="thFollowUp">موعد الإعادة</th>
+                        <th id="thActions">الإجراءات</th>
+                    </tr>
+                </thead>
+                <tbody id="patientsTableBody">
+                    <!-- سيتم ملء البيانات هنا بواسطة JavaScript -->
+                </tbody>
+            </table>
+        </section>
+        
+        <footer>
+            <p id="footerText">جميع الحقوق محفوظة © عيادة د. أحمد ناجى 2025</p>
+        </footer>
+    </div>
+    
+    <!-- نموذج إضافة/تعديل المريض -->
+    <div class="modal" id="patientModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">إضافة مريض جديد</h2>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <form id="patientForm">
+                <input type="hidden" id="patientId">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="patientName" id="labelName">اسم المريض</label>
+                        <input type="text" id="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAge" id="labelAge">عمر المريض</label>
+                        <input type="number" id="patientAge" min="1" max="120">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="patientCondition" id="labelCondition">الشكوى/التشخيص</label>
+                    <textarea id="patientCondition" required></textarea>
+                </div>
+                
+                <div class="form-group">
+                    <label for="patientMedication" id="labelMedication">الدواء الموصوف</label>
+                    <input type="text" id="patientMedication" required>
+                </div>
+                
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="appointmentDate" id="labelAppointment">موعد الكشف</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="followUpDate" id="labelFollowUp">موعد الإعادة</label>
+                        <input type="date" id="followUpDate" required>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label for="notes" id="labelNotes">ملاحظات إضافية</label>
+                    <textarea id="notes" placeholder="أي معلومات إضافية عن المريض..."></textarea>
+                </div>
+                
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-danger" id="cancelBtn">إلغاء</button>
+                    <button type="submit" class="btn btn-success" id="savePatientBtn">
+                        <i class="fas fa-save"></i> <span id="savePatientText">حفظ بيانات المريض</span>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    
+     <script src="script.js"></script>
+
+
+</body>
+</html>
